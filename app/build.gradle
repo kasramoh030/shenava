@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+def appUrl = project.findProperty('APP_URL') ?: 'https://3002-ipqi1ipd541r3yxjas6l9.e2b.app/'
+
+android {
+    namespace 'com.shenava.app'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId 'com.shenava.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 52
+        versionName '1.0.13'
+        buildConfigField 'String', 'APP_URL', "\"${appUrl}\""
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    packaging {
+        jniLibs { useLegacyPackaging true }
+    }
+}
+
+dependencies {
+    implementation files('libs/sherpa-classes.jar')
+    implementation files('libs/kotlin-stdlib.jar')
+}

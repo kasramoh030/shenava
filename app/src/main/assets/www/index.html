@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('nava:theme');
+      document.documentElement.dataset.theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#212121" />
+  <meta name="description" content="Nava — Professional podcast player powered by Apple Podcasts" />
+  <title>شنوا | پادکست</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=52" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="7" y="18" width="6" height="12" rx="3" fill="#F55D2C"/><rect x="16.5" y="10" width="6" height="28" rx="3" fill="#F55D2C"/><rect x="26" y="14" width="6" height="20" rx="3" fill="#F55D2C"/><rect x="35.5" y="20" width="6" height="8" rx="3" fill="#F55D2C"/></svg>
+        </span>
+        <span class="brand-name" data-i18n="appName">شنوا</span>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <button class="tab" data-route="#/"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#home"/></svg><span data-i18n="nav.home">خانه</span></button>
+        <button class="tab" data-route="#/search"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#search"/></svg><span data-i18n="nav.search">جست‌وجو</span></button>
+        <button class="tab" data-route="#/library"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#library"/></svg><span data-i18n="nav.library">کتابخانه</span></button>
+        <button class="tab" data-route="#/favorites"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#heart"/></svg><span data-i18n="nav.favorites">علاقه‌مندی‌ها</span></button>
+        <button class="tab" data-route="#/history"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#history"/></svg><span data-i18n="nav.history">تاریخچه</span></button>
+        <button class="tab" data-route="#/downloads"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#download"/></svg><span data-i18n="nav.downloads">دانلودها</span></button>
+        <button class="tab" data-route="#/learn"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#learn"/></svg><span data-i18n="nav.learn">یادگیری</span></button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="themeBtn" class="theme-btn icon-btn stroke-ico" data-action="toggle-theme" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="ic ico-theme-moon" aria-hidden="true"><use href="/icons/sprite.svg#moon"/></svg>
+          <svg class="ic ico-theme-sun" aria-hidden="true"><use href="/icons/sprite.svg#sun"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="fa">فا</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <!-- Player bar -->
+  <div id="player" class="player hidden" aria-label="Player">
+    <div id="videoBox" class="video-box hidden"><video id="videoEl" playsinline preload="auto"></video></div>
+    <div class="player-inner">
+      <div class="player-media">
+        <img id="pArt" class="player-art" alt="" />
+        <div class="player-meta">
+          <div class="player-text">
+            <div id="pTitle" class="player-title" dir="auto">—</div>
+            <div id="pPodcast" class="player-podcast" dir="auto">—</div>
+          </div>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <button id="pFav" class="icon-btn fav-btn fav-current-btn" data-action="toggle-fav-current" aria-label="Favorite">
+          <svg class="ic ic-heart" aria-hidden="true"><use href="/icons/sprite.svg#heart"/></svg><svg class="ic ic-heart-fill" aria-hidden="true"><use href="/icons/sprite.svg#heart-filled"/></svg>
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="icon-btn" data-action="prev" aria-label="Previous">
+            <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#previous"/></svg>
+          </button>
+          <button class="icon-btn" data-action="seek-relative" data-delta="-10" aria-label="Back 10 seconds">
+            <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#back-10"/></svg>
+          </button>
+          <button id="playPause" class="play-btn playpause-btn" data-action="playpause" aria-label="Play">
+            <svg class="ic ico-play" aria-hidden="true"><use href="/icons/sprite.svg#play"/></svg>
+            <svg class="ic ico-pause" style="display:none" aria-hidden="true"><use href="/icons/sprite.svg#pause"/></svg>
+          </button>
+          <button class="icon-btn" data-action="seek-relative" data-delta="30" aria-label="Forward 30 seconds">
+            <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#forward-30"/></svg>
+          </button>
+          <button class="icon-btn" data-action="next" aria-label="Next">
+            <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#next"/></svg>
+          </button>
+        </div>
+        <div class="player-seek">
+          <span id="pTime" class="time-label">0:00</span>
+          <span class="seek-wrap"><input id="seek" type="range" min="0" max="1000" step="1" aria-label="Seek" /><span id="seekBubble" class="seek-bubble hidden"></span></span>
+          <span id="pDuration" class="time-label">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button id="speedBtn" class="pill-btn speed-btn" data-action="toggle-menu" data-menu="speed" aria-label="Speed"><span class="speed-label">1×</span></button>
+        <button id="sleepBtn" class="pill-btn sleep-btn" data-action="toggle-menu" data-menu="sleep" aria-label="Sleep timer">
+          <svg class="ic" style="width:16px;height:16px" aria-hidden="true"><use href="/icons/sprite.svg#sleep"/></svg>
+          <span id="sleepLabel" class="sleep-label"></span>
+        </button>
+        <div class="volume">
+          <button id="muteBtn" class="icon-btn" data-action="mute" aria-label="Mute">
+            <svg class="ic vol-on" aria-hidden="true"><use href="/icons/sprite.svg#volume"/></svg><svg class="ic vol-off" aria-hidden="true"><use href="/icons/sprite.svg#volume-x"/></svg>
+          </button>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" />
+        </div>
+        <button id="trBtn" class="icon-btn tr-btn" data-action="toggle-transcript" aria-label="Transcript">
+          <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#transcript"/></svg>
+        </button>
+        <button class="icon-btn" data-action="toggle-queue" aria-label="Queue">
+          <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#queue"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- popover menus -->
+    <div id="speedMenu" class="popover hidden" data-menu-panel="speed"></div>
+    <div id="sleepMenu" class="popover hidden" data-menu-panel="sleep"></div>
+  </div>
+  <button id="playerHandle" class="player-handle" aria-label="Show player"><span class="pill"></span></button>
+
+  <!-- Full player -->
+  <div id="fullPlayer" class="full-player hidden" aria-label="Now playing">
+    <img id="fpBgArt" class="fp-bg-img" alt="" />
+    <div class="fp-inner">
+      <div class="fp-top" id="fpTop">
+        <button class="icon-btn" data-action="close-fullplayer" aria-label="Close player"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"/></svg></button>
+        <span class="fp-now" data-i18n="player.nowPlaying">در حال پخش</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <img id="fpArt" class="fp-art" alt="" />
+      <div id="fpTitle" class="fp-title" dir="auto">—</div>
+      <div id="fpPodcast" class="fp-podcast" dir="auto"></div>
+      <div class="fp-seekrow">
+        <span id="fpTime" class="time-label">0:00</span>
+        <span class="seek-wrap"><input id="seekFull" type="range" min="0" max="1000" step="1" aria-label="Seek" /><span id="fpSeekBubble" class="seek-bubble hidden"></span></span>
+        <span id="fpDuration" class="time-label">0:00</span>
+      </div>
+      <div class="fp-controls">
+        <button class="icon-btn" data-action="prev" aria-label="Previous"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#previous"/></svg></button>
+        <button class="icon-btn" data-action="seek-relative" data-delta="-10" aria-label="Back 10 seconds"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#back-10"/></svg></button>
+        <button class="play-btn playpause-btn fp-play" data-action="playpause" aria-label="Play"><svg class="ic ico-play" aria-hidden="true"><use href="/icons/sprite.svg#play"/></svg><svg class="ic ico-pause" style="display:none" aria-hidden="true"><use href="/icons/sprite.svg#pause"/></svg></button>
+        <button class="icon-btn" data-action="seek-relative" data-delta="30" aria-label="Forward 30 seconds"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#forward-30"/></svg></button>
+        <button class="icon-btn" data-action="next" aria-label="Next"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#next"/></svg></button>
+      </div>
+      <div id="fpCaption" class="fp-caption">
+        <div class="fp-cap-text" dir="auto"></div>
+        <div class="fp-cap-tr hidden" dir="auto"></div>
+        <div class="fp-cap-hint" data-i18n="transcript.captionHint">برای دیدن متن و ترجمه هم‌زمان، متن اپیزود را بسازید</div>
+      </div>      <div class="fp-actions">
+        <button class="pill-btn speed-btn" data-action="cycle-speed" aria-label="Speed"><svg class="ic" style="width:17px;height:17px" aria-hidden="true"><use href="/icons/sprite.svg#speed"/></svg><span class="speed-label">1×</span></button>
+        <button class="pill-btn sleep-btn" data-action="cycle-sleep" aria-label="Sleep timer"><svg class="ic" style="width:17px;height:17px" aria-hidden="true"><use href="/icons/sprite.svg#sleep"/></svg><span class="sleep-label"></span></button>
+        <button class="icon-btn fav-btn fav-current-btn" data-action="toggle-fav-current" aria-label="Favorite"><svg class="ic ic-heart" aria-hidden="true"><use href="/icons/sprite.svg#heart"/></svg><svg class="ic ic-heart-fill" aria-hidden="true"><use href="/icons/sprite.svg#heart-filled"/></svg></button>
+        <button class="icon-btn tr-btn" data-action="toggle-transcript" aria-label="Transcript"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#transcript"/></svg></button>
+        <button class="icon-btn" data-action="toggle-queue" aria-label="Queue"><svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#queue"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue panel -->
+  <div id="queueOverlay" class="overlay hidden"></div>
+  <aside id="queuePanel" class="queue-panel hidden" aria-label="Play queue">
+    <div class="queue-head">
+      <h3 data-i18n="player.queue">صف پخش</h3>
+      <div class="queue-head-actions">
+        <button class="link-btn" data-action="clear-queue" data-i18n="player.clearQueue">پاک‌کردن صف</button>
+        <button class="icon-btn" data-action="toggle-queue" aria-label="Close">
+          <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="queueList" class="queue-list"></div>
+  </aside>
+
+  <!-- Transcript / learning panel -->
+  <div id="transcriptOverlay" class="overlay hidden"></div>
+  <aside id="transcriptPanel" class="transcript-panel hidden" aria-label="Transcript">
+    <div class="queue-head">
+      <h3 data-i18n="transcript.title">متن اپیزود</h3>
+      <button class="icon-btn" data-action="toggle-transcript" aria-label="Close transcript">
+        <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#close"/></svg>
+      </button>
+    </div>
+    <div id="transcriptBody" class="tr-body"></div>
+    <button id="trReturnBtn" class="tr-return hidden" data-action="tr-return"><svg class="ic ic-back" aria-hidden="true"><use href="/icons/sprite.svg#back"/></svg><span data-i18n="transcript.backToCurrent">بازگشت به جمله جاری</span></button>
+    <div id="dictCard" class="dict-card hidden"></div>
+  </aside>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div id="pwaBanner" class="pwa-banner hidden" role="dialog" aria-labelledby="pwaBannerTitle">
+    <img class="pwa-banner-icon" src="/icons/icon-192.png" alt="" width="44" height="44" />
+    <div class="pwa-banner-text">
+      <b id="pwaBannerTitle" data-i18n="pwa.title">شنوا را نصب کنید</b>
+      <span data-i18n="pwa.text">دسترسی سریع‌تر، تمام‌صفحه و آفلاین روی گوشی شما</span>
+    </div>
+    <button id="pwaInstallBtn" class="pwa-install-btn" data-i18n="pwa.install">نصب برنامه</button>
+    <button id="pwaCloseBtn" class="pwa-banner-close icon-btn" aria-label="Close">
+      <svg class="ic" aria-hidden="true"><use href="/icons/sprite.svg#close"/></svg>
+    </button>
+  </div>
+  <script src="/i18n.js?v=46"></script>
+  <script src="/app.js?v=46"></script>
+  <div id="seekStepBubble" class="seek-step-bubble hidden" aria-hidden="true"><span class="ssb-left">◀</span><span class="ssb-num">30</span><span class="ssb-right">▶</span></div>
+</body>
+</html>

@@ -1,0 +1,1031 @@
+{
+ "source": "https://github.com/ashkanRmk/awesome-persian-podcasts",
+ "podcasts": [
+  {
+   "slug": "c42a638dd3",
+   "name": "آی‌قصه",
+   "description": "آی‌قصه؛ جایی برای قصه گفتن و قصه شنفتن!",
+   "feed": "https://anchor.fm/s/cf3d0d4/podcast/rss",
+   "link": "https://podcasts.apple.com/us/podcast/id1475766100",
+   "appleId": "1475766100",
+   "category": "بچه‌ها و خانواده"
+  },
+  {
+   "slug": "58664d9e8a",
+   "name": "بارون",
+   "description": "گفتگوهای یه دختر بچه به نام آوینا با باباش در رابطه با موضوعات مختلف",
+   "feed": "https://anchor.fm/s/bc662d0/podcast/rss",
+   "link": "https://podcasts.apple.com/us/podcast/id1468770462",
+   "appleId": "1468770462",
+   "category": "بچه‌ها و خانواده"
+  },
+  {
+   "slug": "9b8db88cf6",
+   "name": "راوی گنبد کبود",
+   "description": "پادکست راوی گنبد کبود قصد دارد قصه‌هایی را به زبان فارسی در اپیزودهای مختلف منتشر کند. تلاش ما این است داستان‌ها به دوراز کلیشه‌های جنسیتی و قومی باشد.",
+   "feed": "https://anchor.fm/s/988611c/podcast/rss",
+   "link": "https://podcasts.apple.com/us/podcast/id1455641420",
+   "appleId": "1455641420",
+   "category": "بچه‌ها و خانواده"
+  },
+  {
+   "slug": "efca7dd8be",
+   "name": "کودک من",
+   "description": "شعر، قصه و مطالب قشنگ برای فرشته‌های کوچیکمون 😍",
+   "feed": "http://rss.castbox.fm/everest/00e5301343e64e078d593c6f17a86a54.xml",
+   "link": "https://castbox.fm/ch/4638131",
+   "appleId": "",
+   "category": "بچه‌ها و خانواده"
+  },
+  {
+   "slug": "e2c912c9ea",
+   "name": "Epitome Books",
+   "description": "جایی برای شنیدنِ خلاصه کتاب‌ها",
+   "feed": "https://anchor.fm/s/fe11cc0/podcast/rss",
+   "link": "https://epitomebooks.ir/",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "a42a1a758d",
+   "name": "آرته",
+   "description": "تاریخ شفاهی فرهنگ و هنر و ادب معاصر ایران",
+   "feed": "https://feed.podbean.com/artebox/feed.xml",
+   "link": "https://artebox.ir/",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "cbcc91e608",
+   "name": "بندر تهران‌",
+   "description": "پادکستی که هر برنامه آن، دستچینی از متن های ادبی و موسیقی با محوریت موضوعی مشخص است",
+   "feed": "http://feeds.soundcloud.com/users/soundcloud:users:480726951/sounds.rss",
+   "link": "https://soundcloud.com/bandaretehran",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "e8529e0a30",
+   "name": "بوم",
+   "description": "پادکست فارسی تاریخ فلسفه",
+   "feed": "https://anchor.fm/s/687a3d8/podcast/rss",
+   "link": "https://t.me/BoomPodcast",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "2379c1239a",
+   "name": "بیتمیش رادیو",
+   "description": "پادکستی به زبان ترکی آذربایجانی روخوانی و شرح افسانه‌های کهن ترکان",
+   "feed": "https://anchor.fm/s/69f34a8/podcast/rss",
+   "link": "https://anchor.fm/bitmishradio",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "06b5ace53d",
+   "name": "پاراگراف",
+   "description": "تاریخ مثل قصه‌ست، قصه‌ها کمک می‌کنند ما عمیق‌تر زندگی کنیم",
+   "feed": "https://paragraph.podbean.com/feed.xml",
+   "link": "http://paragraph.podbean.com/feed.xml",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "9a8a42ce08",
+   "name": "تاریخ تازه‌ها",
+   "description": "«تاریخ تازه‌ها» بر گذشته‌ی رخدادهای روز می‌نگرد",
+   "feed": "http://fa.rfi.fr/%EF%BB%A3%EF%BA%A0%EF%BB%A0%EF%BB%AA-%EF%BB%AB%EF%BA%8E/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AA%D8%A7%D8%B2%D9%87%E2%80%8C%D9%87%D8%A7/podcast",
+   "link": "https://itunes.apple.com/ae/podcast/%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AA%D8%A7%D8%B2%D9%87-%D9%87%D8%A7/id1242026070?mt=2&ign-mpt=uo%3D4",
+   "appleId": "1242026070",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "87346113ec",
+   "name": "تاریکخانه تاریخ",
+   "description": "قصه‌گویی در تاریکخانه تاریخ، شخصیت‌های مهم ملی، در برهه‌هایی از تاریخ معاصر و کهن ایران، معرفی می‌شوند و فعالیتشان مورد بررسی قرار می‌گیرد.",
+   "feed": "https://shenoto.com/service/api/feed/t-tarikh",
+   "link": "https://podcasts.apple.com/us/podcast/%D8%AA%D8%A7%D8%B1%DB%8C%DA%A9%D8%AE%D8%A7%D9%86%D9%87-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE/id1435127503",
+   "appleId": "1435127503",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "db0128cc67",
+   "name": "چای با بنفشه",
+   "description": "چای از شما؛ قصه از من",
+   "feed": "https://anchor.fm/s/204d1bcc/podcast/rss",
+   "link": "https://chaibabanafsheh.com/",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "8c041b12ed",
+   "name": "رادیو دست‌نوشته‌ها",
+   "description": "مجموعه پادکست‌هایی درباره تاریخ معاصر ایران بر پایه تاریخ شفاهی،مصاحبه‌های اختصاصی‌ و اسناد آرشیوی",
+   "feed": "http://feeds.soundcloud.com/users/soundcloud:users:391134/sounds.rss",
+   "link": "https://soundcloud.com/radiodastneveshteha",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "bfbabe752a",
+   "name": "ساگا",
+   "description": "روایتهای کهن...خوانشی نو پادکستی درباره قصه ها و افسانه ها و اسطوره‌ها",
+   "feed": "https://anchor.fm/s/6cd4ca8/podcast/rss",
+   "link": "https://t.me/sagapodcast",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "0aa8f030d8",
+   "name": "شعر و ادبیات پارسی",
+   "description": "اشعار ماندگار در ادبیات پارسی",
+   "feed": "http://www.tripira.com/poetry.xml",
+   "link": "https://itunes.apple.com/dk/podcast/%D8%B4%D8%B9%D8%B1-%D9%88-%D8%A7%D8%AF%D8%A8%DB%8C%D8%A7%D8%AA-%D9%BE%D8%A7%D8%B1%D8%B3%DB%8C/id961844416?mt=2",
+   "appleId": "961844416",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "8c56622e24",
+   "name": "فردوسی‌خوانی",
+   "description": "پادکست برای دوستداران مبتدی شاهنامه",
+   "feed": "https://feeds.podcastmirror.com/reading-ferdowsi",
+   "link": "https://t.me/readingferdowsi",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "7c9ff46e1a",
+   "name": "لوگوس",
+   "description": "فلسفه به روایت حامد قدیری",
+   "feed": "https://hamed0ghadiri.podbean.com/feed.xml",
+   "link": "https://t.me/logos_podcast",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "2d427d54d7",
+   "name": "مَل",
+   "description": "پرنده‌ای که داستان جستجوگران و کاشفان جهان را روایت می‌کند.",
+   "feed": "https://anchor.fm/s/1eb363e8/podcast/rss",
+   "link": "http://malpodcast.ir",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "7e2561137c",
+   "name": "مولانا خوانی",
+   "description": "مثنوی را چابک و دلخواه کن ماجرا را موجز و کوتاه کن",
+   "feed": "https://anchor.fm/s/72002e0/podcast/rss",
+   "link": "https://t.me/molanakhani",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "eb7c744c35",
+   "name": "واوکست",
+   "description": "شنیدین میگن وجه تسمیه ی این کلمه چیه؟‌ واوکست یه روایت از داستان کلماتی هست که خیلی برامون آشنا هستن، و هر روز باهاشون سروکار داریم",
+   "feed": "https://vavcast.libsyn.com/rss",
+   "link": "https://castbox.fm/channel/پادکست-فارسی-واوکست--Vavcast-id2363282?utm_source=website&utm_medium=dlink&utm_campaign=web_share&utm_content=%D9%BE%D8%A7%D8%AF%DA%A9%D8%B3%D8%AA%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D9%88%D8%A7%D9%88%DA%A9%D8%B3%D8%AA%20%2F%20Vavcast-CastBox_FM",
+   "appleId": "",
+   "category": "تاریخ و ادبیات"
+  },
+  {
+   "slug": "449025e455",
+   "name": "IT voice",
+   "description": "مرجع تخصصی ضبط پادکست‌های مرتبط با دنیای تکنولوژی",
+   "feed": "http://it-voice.ir/feed/",
+   "link": "http://it-voice.ir/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "6a2e1f92c7",
+   "name": "پاراتک",
+   "description": "پادکستی از امیر صادق‌پور و نیما دادگستر درباره رویدادها و روندهای تکنولوژی",
+   "feed": "https://theparatech.com/feed/",
+   "link": "https://theparatech.com/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "b3765265aa",
+   "name": "چهارراه کامپیوتر",
+   "description": "چهارراه کامپیوتر یه پادکست به زبون خودمونی و ساده در مورد تکنولوژی و کامپیوتر، برای همه مردم هست",
+   "feed": "https://shenoto.com/feed/4rahecomputer",
+   "link": "https://shenoto.com/channel/4rahecomputer",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "781bc9e167",
+   "name": "خورشت تکنولوژی",
+   "description": "پادکستی که در آن از گجت‌ها یا ابزار تکنولوژیکی جدید گرفته تا نوآوری‌های جدید در جهان فن‌آوری و یا حتی ویدئوها و اخبار داغ در شبکه‌های اجتماعی می‌پردازیم",
+   "feed": "https://feeds.sbs.com.au/khoresht-e-tech",
+   "link": "https://itunes.apple.com/us/podcast/khoresht-e-tech-%D8%AE%D9%88%D8%B1%D8%B4%D8%AA-%D8%AA%DA%A9%D9%86%D9%88%D9%84%D9%88%DA%98%DB%8C/id1322206184?mt=2",
+   "appleId": "1322206184",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "f65e33f885",
+   "name": "ده صبح",
+   "description": "گپ‌وگفت گرم و بداهه استارتاپی",
+   "feed": "https://shenoto.com/service/api/feed/10AMPodcast",
+   "link": "http://10ampodcast.ir/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "32ea5a4563",
+   "name": "رادیوبادیو",
+   "description": "رادیو بادیو کاری از گروه برسام هر هفته یک‌شنبه‌ها به اخبار مختلف حوزه فناوری اطلاعات می‌پردازد",
+   "feed": "http://budio.ir/feed/",
+   "link": "http://budio.ir/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "38ee6acc50",
+   "name": "رادیو بلاک‌چین",
+   "description": "پادکست هایی با هدف بیان مسائل فنی بلاکچین و ارزهای رمزنگاری شده به زبان ساده",
+   "feed": "http://radio-blockchain.com/feed.xml",
+   "link": "http://t.me/radio_blockchain",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "257e4d84dd",
+   "name": "رادیوتک",
+   "description": "رادیویی برای فردا",
+   "feed": "http://radiotech.fm/feed/",
+   "link": "http://radiotech.fm/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "b8c66353d7",
+   "name": "رادیو جادی",
+   "description": "رادیویی برای حرف زدن درباره نقطه تقابل میان تکنولوژی و زندگی انسان",
+   "feed": "https://feeds.feedburner.com/radiojadi",
+   "link": "https://jadi.net/tag/podcast/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "ae8f1d58e8",
+   "name": "رادیو فول‌استک",
+   "description": "رادیو فول‌استک سکان آکادمی، به ارائه‌ٔ مصاحبه‌های پادکستی در حوزه‌های برنامه‌نویسی، شبکه، هوش مصنوعی، طراحی سایت، استارتاپ و کارآفرینی و غیره با فعالان آی‌تی می‌پردازد.",
+   "feed": "https://sokanacademy.com/podcast/feed",
+   "link": "https://sokanacademy.com/podcast",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "1f2a5f78ad",
+   "name": "رشدینو",
+   "description": "رادیویی که در آن از هک رشد خواهید شنید",
+   "feed": "https://shenoto.com/service/api/feed/roshdino",
+   "link": "https://shenoto.com/roshdino",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "5d7d99f4d5",
+   "name": "فین‌تاک",
+   "description": "نشست ماهانه استارت‌آپ‌های فین‌تک",
+   "feed": "https://shenoto.com/service/api/feed/fintalk",
+   "link": "https://shenoto.com/fintalk",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "3c6d07b12f",
+   "name": "قبیله گیک‌ها",
+   "description": "میکس موزیک مخصوص گیک‌ها",
+   "feed": "https://geekstribemedia.com/category/podcast/feed/",
+   "link": "https://geekstribemedia.com/category/podcast/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "8eb69abce5",
+   "name": "کامپایل",
+   "description": "پادکستی از طرف یه برنامه‌نویس برای برنامه‌نویس‌ها (رامین زارع از دانمارک)",
+   "feed": "https://anchor.fm/s/8a839e8/podcast/rss",
+   "link": "https://anchor.fm/compile-podcast",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "352e874d90",
+   "name": "لاراپخش",
+   "description": "لاراپخش، پادکست های صوتی در رابطه با برنامه نویسی",
+   "feed": "https://shenoto.com/larapakhsh",
+   "link": "https://shenoto.com/larapakhsh",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "ee59768187",
+   "name": "مسیر",
+   "description": "رادیویی که در آن به تکنولوژی و مسیر فناوری های نوین میپردازیم: مسیر به کار بردن فناوری و یا مسیر خلق فناوری و یا مسیری که با استفاده از فناوری ارزشی خلق میشود",
+   "feed": "https://feed.podbean.com/pourya/feed.xml",
+   "link": "https://shenoto.com/shahramsharif",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "3ca028c94f",
+   "name": "هشتگ",
+   "description": "هشتگ پادکست تخصصی کامپیوتر و برنامه نویسی",
+   "feed": "https://rss.castbox.fm/everest/e603271a466e40848c725f09fa878108.xml",
+   "link": "http://barzegar.eu/hashtagcast/",
+   "appleId": "",
+   "category": "تکنولوژی"
+  },
+  {
+   "slug": "d7bcd89de9",
+   "name": "بازی باز",
+   "description": "پادکستی درباره داستان بازی‌های ویدیویی (همون گیم خودمون)",
+   "feed": "https://anchor.fm/s/c49e088/podcast/rss",
+   "link": "http://namlik.me/channel/%D8%A8%D8%A7%D8%B2%DB%8C%20%D8%A8%D8%A7%D8%B2%20%7C%20BaziBaz",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "84b54a0362",
+   "name": "بی پلاس",
+   "description": "بی‌پلاس یک پادکست فارسی است که در هر اپیزودش ما خلاصهٔ یک کتاب غیرداستانی را به فارسی تعریف می‌کنیم",
+   "feed": "http://bplus.libsyn.com/rss",
+   "link": "https://bpluspodcast.com/",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "ab995fecd9",
+   "name": "پادکست آن",
+   "description": "در پادکست آن من هربار داستان واقعی آدمها رو تعریف می‌کنم و سعی می‌کنیم خودمون رو جاشون بذاریم",
+   "feed": "http://rss.castbox.fm/everest/2e3008bdf0d546e5aec896ab29ef0bfb.xml",
+   "link": "http://handica.art/on/on.html",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "41f36e07ff",
+   "name": "چیروک",
+   "description": "چیروک نقل دوباره داستان‌های عامیانه و شفاهی ایران است",
+   "feed": "http://rss.castbox.fm/everest/30a8a0f5f8c74081aad58a0391c879b4.xml",
+   "link": "https://t.me/chirook_podcast",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "401f67d9bc",
+   "name": "هری پاتر",
+   "description": "با هر قسمت از این پادکست میخوایم شما رو توی دنیای هری پاتر غرق کنیم",
+   "feed": "https://anchor.fm/s/defe8c4/podcast/rss",
+   "link": "https://harrypotterpodcast.ir/",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "6d65e31ba2",
+   "name": "داستامینوفن",
+   "description": "داستامینوفِن یه پادکست فارسی برای دوستداران قصه است که جن و پری و پسر کاکل زری تا رستم و سهراب و گودرز شاهنامه قصه میگه",
+   "feed": "https://anchor.fm/s/44a4ad78/podcast/rss",
+   "link": "https://castbox.fm/channel/id3634536?utm_campaign=a_share_ch&utm_medium=dlink&utm_source=a_share&country=us",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "9e88a2133e",
+   "name": "داستان شب",
+   "description": "ما هر شب راس ساعت ۲۳، برای شما یک داستان کوتاه می‌خوانیم",
+   "feed": "https://shenoto.com/service/api/feed/dastaneshab",
+   "link": "https://t.me/dastaneshab",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "e1577b1e8b",
+   "name": "رادیو چهرازی",
+   "description": "ایده این است که گویی عده‌ای از بیماران آسایشگاه چهرازی",
+   "feed": "https://anchor.fm/s/11ca4ad4/podcast/rss",
+   "link": "https://soundcloud.com/radiochehrazi-1",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "384fba1f86",
+   "name": "رادیو دیو",
+   "description": "رادیو دیو میانبری به حال و هوای سرزمین، مردم یا حتی یک فصل. تم خاص هر اپیزود تشویقمان می‌کند به دنیایی نو سرک بکشیم",
+   "feed": "https://anchor.fm/s/6810cbc/podcast/rss",
+   "link": "https://t.me/radiodeev",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "59b3af9a09",
+   "name": "رادیو شهرزاد",
+   "description": "شهرزاد در جایی فرضی که در آن کانادا و استرالیا به هم می رسند به دنیا آمده، اما فارسی حرف می زند. قرار است برای شنونده هاش داستان بگوید، شعر بخواند و همراهتان به موسیقی گوش بدهد؛ قرار است برخی فاصله های خالی را در فضای هنری فارسی پر کند.",
+   "feed": "http://podcast.radioshahrzad.com/feed.xml",
+   "link": "https://soundcloud.com/radioshahrzad",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "8d34721a1f",
+   "name": "راندوو",
+   "description": "در هر راندوو، شما به یک قسمت از یک رمان فرانسوی گوش خواهید داد و سپس ترجمه و توضیح شفاهی آن را خواهید شنید",
+   "feed": "https://randevoo.podbean.com/feed.xml",
+   "link": "https://shenoto.com/album/24102",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "1af6a2dcfd",
+   "name": "کانال بی",
+   "description": "روایت شنیدنیِ ماجراهای واقعی",
+   "feed": "https://channelb.libsyn.com/rss",
+   "link": "https://t.me/channelbpodcast",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "2cb32c50bc",
+   "name": "کتاب‌های صوتی فارسی",
+   "description": "توضیح یافت نشد :)",
+   "feed": "",
+   "link": "https://itunes.apple.com/ae/podcast/vahid-persian-audio-book/id1128203472?mt=2&ign-mpt=uo%3D4",
+   "appleId": "1128203472",
+   "category": "داستانی"
+  },
+  {
+   "slug": "16a92c5ea1",
+   "name": "کلاف",
+   "description": "پادکستی درباره قصه‌هایی واقعی از آدمهای واقعی",
+   "feed": "https://kalaf.podbean.com/feed.xml",
+   "link": "https://kalafpodcast.com",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "edf2277451",
+   "name": "کمیکولوژی",
+   "description": "معرفی شخصیت‌های ابرقهرمانی",
+   "feed": "https://anchor.fm/s/d863dfc/podcast/rss",
+   "link": "https://t.me/comicologyy",
+   "appleId": "",
+   "category": "داستانی"
+  },
+  {
+   "slug": "2396f2c807",
+   "name": "باشگاه مشت‌زنی",
+   "description": "پادکست سینمایی باشگاه مشت‌زنی، پادکستی درباره فیلم و سینما (سینمای ایران و سینمای جهان)",
+   "feed": "https://anchor.fm/s/be5af50/podcast/rss",
+   "link": "https://fcpodcast.com/",
+   "appleId": "",
+   "category": "سینما و عکاسی"
+  },
+  {
+   "slug": "bdbe88d0f2",
+   "name": "دانستگی",
+   "description": "توضیح یافت نشد :)",
+   "feed": "",
+   "link": "https://itunes.apple.com/us/podcast/danestegi-podcast/id1282043979?mt=2",
+   "appleId": "1282043979",
+   "category": "سینما و عکاسی"
+  },
+  {
+   "slug": "1ee080de4c",
+   "name": "پارادوکس",
+   "description": "«پارادوکس» رادیوی طنز سیاسی اجتماعی، هر هفته روزهای جمعه در ساعت ۹ شب به وقت تهران از رادیو فردا به همراه کامبیز حسینی پخش می‌شود.",
+   "feed": "https://anchor.fm/s/892be4c/podcast/rss",
+   "link": "https://t.me/kambizhosseini",
+   "appleId": "",
+   "category": "طنز"
+  },
+  {
+   "slug": "1acd98171f",
+   "name": "رادیو گجیل",
+   "description": "رادیوگجیل تورکجه طنز پادکست",
+   "feed": "https://anchor.fm/s/7c5fb8c/podcast/rss",
+   "link": "https://t.me/radiogajil",
+   "appleId": "",
+   "category": "طنز"
+  },
+  {
+   "slug": "c02845a6dd",
+   "name": "یووری",
+   "description": "اولین پادکست تخصصی انیمه/مانگا/کمیک در ایران",
+   "feed": "https://shenoto.com/service/api/feed/yurionradio",
+   "link": "https://t.me/YuriOnRADIO",
+   "appleId": "",
+   "category": "طنز"
+  },
+  {
+   "slug": "323e7ac2d6",
+   "name": "استرینگ‌بوکس",
+   "description": "معرفی و خلاصه کتاب‌های علمی و غیرروایی",
+   "feed": "",
+   "link": "https://itunes.apple.com/us/podcast/stringbooks/id1402780361?mt=2",
+   "appleId": "1402780361",
+   "category": "علمی"
+  },
+  {
+   "slug": "5cf93d0553",
+   "name": "استرینگ‌کست",
+   "description": "دوهفته‌نامه صوتی که جالب‌ترین و عجیب‌ترین موضوعات علمی رو به بامزه‌ترین شکل ممکن و با بهترین موسیقی‌های ممکن در زمانی کوتاه براتون تعریف می‌کنه",
+   "feed": "http://stringcast.ir/feed/podcast",
+   "link": "http://stringcast.ir",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "9203b8b9e6",
+   "name": "خوانش کتاب برای انسان خردمند",
+   "description": "کتاب‌هایی از یووال نوح هراری، میچیو کاکو، ریچارد داوکینز، استیون هاوکینگ، ایزاک آسیموف، نیل دگرس تایسون، جرج گاموف، رودی راکر، سوزان بلک‌مور و بسیاری دیگر.‌..",
+   "feed": "https://anchor.fm/s/179e3420/podcast/rss",
+   "link": "https://castbox.fm/channel/خوانش-کتاب-برای-انسان-خردمند-id3112339",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "9ce45aacca",
+   "name": "دایجست",
+   "description": "پادکستی برای توضیح مسائل نسبتاً پیچیده دنیای اطراف ما",
+   "feed": "https://feed.podbean.com/digesttt/feed.xml",
+   "link": "https://t.me/digesttt",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "94b3799b4d",
+   "name": "رادیو پیوست",
+   "description": "ماهنامه اطلاع‌رسانی، پژوهشی، تحلیلی و فرهنگی",
+   "feed": "http://peivast.kasta.ir/podcasts/feed",
+   "link": "http://peivast.com/peivast-radio/",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "dd12f97615",
+   "name": "رادیو راز",
+   "description": "رادیو راز به موضوع علم، فناوری، آینده و تخیل می‌پردازد",
+   "feed": "http://rss.castbox.fm/everest/07800d8b44324fcc9873448919aac1d6.xml",
+   "link": "http://www.projectraz.com/news/topic/%D8%B1%D8%A7%D8%AF%DB%8C%D9%88-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%B1%D8%A7%D8%B2",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "4d5700bacf",
+   "name": "قصه من",
+   "description": "قصه ای درباره شکل گیری جنین؛ لحظه ی تولد و دوران کودکی با رویکرد روانشناسی انسان‌گرا",
+   "feed": "https://anchor.fm/s/6b3e09fc/podcast/rss",
+   "link": "https://anchor.fm/ghesseyeman-podcast",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "0477f44962",
+   "name": "کاگنتیو کست",
+   "description": "پادکستی برای **شناخت ذهن، مغز و رفتار انسان** از دریچهٔ **علوم شناختی**(فصل اول درباره‌ی رویکردهای مطالعهٔ ذهن در روانشناسی است)",
+   "feed": "https://anchor.fm/s/c2fa934/podcast/rss",
+   "link": "https://castbox.fm/channel/id2187529?utm_source=website&utm_medium=dlink&utm_campaign=web_share&utm_content=Cognitive%20Cast%20%7C%20%DA%A9%D8%A7%DA%AF%D9%86%D8%AA%DB%8C%D9%88%20%DA%A9%D8%B3%D8%AA-CastBox_FM",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "8abd34b000",
+   "name": "کنج‌یاب",
+   "description": ".در هر قسمت از رادیو کنج‌یاب یک موضوع علمی توسط دو دانشجوی فوق دکترای ایرانی الاصل مطرح می‌شود و این دو بعضی شواهد و آزمایش های مربوط به آن را بررسی می‌کنند؛ فصل اول به مباحث علوم اعصاب اختصاص دارد",
+   "feed": "http://feeds.feedburner.com/konjyab/kbjM",
+   "link": "https://soundcloud.com/user-813140528",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "42a4e94886",
+   "name": "لوح سفید",
+   "description": "لوح سفید پادکستی در مورد زبان، مفاهیم زبانشناسی و کاربرد آنها در زندگی روزمره که شاید به آنها توجه نمی‌کنیم.",
+   "feed": "https://anchor.fm/s/826d484/podcast/rss",
+   "link": "https://castbox.fm/channel/id1706834",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "26fb5b8f0d",
+   "name": "Jafarilab",
+   "description": "پادکستی برای زیست شناسی محاسباتی و ترویج علم",
+   "feed": "https://anchor.fm/s/11c457c8/podcast/rss",
+   "link": "https://anchor.fm/mohieddin-jafari/episodes/Episode-1---For-Ph-D--students-e9plhf",
+   "appleId": "",
+   "category": "علمی"
+  },
+  {
+   "slug": "a0dce7421e",
+   "name": "استارت باکس",
+   "description": "درس‌های استارت‌آپ",
+   "feed": "https://anchor.fm/s/8d5e6e0/podcast/rss",
+   "link": "https://startboxpodcast.com/",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "0a0787a6a5",
+   "name": "بهترین خودت شو",
+   "description": "بهترینِ خودت شو پادکستی برای به اشتراک گذاشتن ناب ترین ایده های دنیای رشد و موفقیت با شماست",
+   "feed": "https://anchor.fm/behtarin",
+   "link": "https://castbox.fm/channel/بهترین-خودت-شو-id2204916?utm_source=website&utm_medium=dlink&utm_campaign=web_share&utm_content=%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86%20%D8%AE%D9%88%D8%AF%D8%AA%20%D8%B4%D9%88-CastBox_FM",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "d5688704b2",
+   "name": "خلاصه",
+   "description": "در خلاصه کتاب‌های روز دنيا رو که برای رشد و توسعه‌ی كسب و كار مفید هست رو خلاصه مى كنيم",
+   "feed": "https://shenoto.com/service/api/feed/kholase",
+   "link": "https://t.me/kholase_podcast",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "ccf0d4fad9",
+   "name": "دانروباز",
+   "description": "ما هر هفته به سراغ کسب‌وکارها و مکان‌های جذاب ایران می‌ریم و درباره‌ی آنها و اخبار و اتفاقات پیرامون آنها صحبت می‌کنیم",
+   "feed": "https://feeds.soundcloud.com/users/soundcloud:users:343976008/sounds.rss",
+   "link": "https://soundcloud.com/dunrobuzz",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "3a383784cb",
+   "name": "رادتاکس",
+   "description": "درباره کسب‌وکار، اینترنت و تجربه‌ها از کامیار راد",
+   "feed": "http://radtalks.ir/feed/podcast/",
+   "link": "http://radtalks.me/",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "e865a1eacf",
+   "name": "سبکتو",
+   "description": "موفقیت همراه با پادکست‌های صوتی به زبان ساده برای همه",
+   "feed": "https://microketab.sabketo.com/podcast-feed",
+   "link": "http://sabketo.com/",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "c199d76cdd",
+   "name": "مسیرآفرین",
+   "description": "پادکستی از فرشاد اختریان",
+   "feed": "https://hearthis.at/farshad.akhtarian/podcast/",
+   "link": "http://www.farshadakhtarian.com",
+   "appleId": "",
+   "category": "کسب و کار"
+  },
+  {
+   "slug": "cfbdc4713d",
+   "name": "آسو",
+   "description": "فرهنگ، اجتماع و نگاهی عمیق‌تر به مباحث امروز",
+   "feed": "http://feeds.feedburner.com/aasoo",
+   "link": "https://castbox.fm/channel/%D8%A2%D8%B3%D9%88---aaSoo-id1083248",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "ff90ec4a9c",
+   "name": "اجنبی",
+   "description": "وحیده از داستان مهاجرتش و همه چیزایی هم که الان داره براش اتفاق می افته حرف میزنه",
+   "feed": "https://anchor.fm/s/c275a4/podcast/rss",
+   "link": "https://soundcloud.com/vivsworld/sets/ajnabi",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "bb30eedb0c",
+   "name": "آدمهای معمولی",
+   "description": "من ناهید مزیدی هستم و در این پادکست هر بار با یک نفر درباره داستان زندگیش گفتگو میکنم.",
+   "feed": "http://rss.castbox.fm/everest/1c4f9bb4ae724fd3b051901410d1730e.xml",
+   "link": "https://castbox.fm/ch/1988832",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "a40c261309",
+   "name": "جیگسا",
+   "description": "بررسی و توضیح یک مسئله",
+   "feed": "https://anchor.fm/s/6879c6c/podcast/rss",
+   "link": "https://t.me/JigsawPodcast",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "2981184cf4",
+   "name": "درنا",
+   "description": "تجربه هامون رو درباره ى افسردگى به اشتراك مى گذاريم",
+   "feed": "https://feeds.blubrry.com/feeds/dornapodcast.xml",
+   "link": "https://t.me/DornaPodcast",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "fc3f0f66e4",
+   "name": "خودکست",
+   "description": "يک تاک‌شو خودمونى",
+   "feed": "https://anchor.fm/s/e255cc0/podcast/rss",
+   "link": "https://t.me/Khodcast",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "1de7627fc4",
+   "name": "درد و دل",
+   "description": "پادکست درد و دل رسانه‌ای فرهنگی و هنری است که به طور هفتگی ارائه می شود و از دو بخش مصاحبه با یک مهمان و پخش یک داستان یا نمایشنامه‌ی رادیویی تشکیل شده‌است",
+   "feed": "http://dardodelpodcast.znln.com/podcast/feed.xml",
+   "link": "https://t.me/dardodelpodcast",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "b7622cca7b",
+   "name": "رادیو دال",
+   "description": "پادکستی در مورد کار، مهاجرت و تحصیل",
+   "feed": "https://radiodaal.ir/podcast.rss",
+   "link": "https://radiodaal.ir/",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "fac7e62174",
+   "name": "سکوت بره‌ها",
+   "description": "ما به بحث پیرامون یک موضوع از مسائل هنری، فرهنگی یا اجتماعی می‌پردازیم",
+   "feed": "https://sokootebarrehapodcast.podbean.com/feed.xml",
+   "link": "https://sokootebarrehapodcast.podbean.com/",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "580aa2adfc",
+   "name": "کارنکن",
+   "description": "کار نکن داستان زندگی آدماییه که با شغلشون زندگی می‌کنند. توی این پادکست در مورد شغل با آدم‌های مختلف حرف می‌زنیم.",
+   "feed": "https://anchor.fm/s/707d954/podcast/rss",
+   "link": "http://aminaramesh.ir/category/%DA%A9%D8%A7%D8%B1-%D9%86%DA%A9%D9%86/%D8%B1%D8%A7%D8%AF%DB%8C%D9%88-%DA%A9%D8%A7%D8%B1%D9%86%DA%A9%D9%86/",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "2fa1324e1e",
+   "name": "گپ با علی سخاوتی",
+   "description": "موضوع گفتگوها از شیر مرغ تا جان آدمیزاد می تواند باشد",
+   "feed": "http://alisekhavati.com/feed/podcast/",
+   "link": "https://itunes.apple.com/ae/podcast/%DA%AF%D9%BE-%D8%A8%D8%A7-%D8%B9%D9%84%DB%8C-%D8%B3%D8%AE%D8%A7%D9%88%D8%AA%DB%8C/id955742575?mt=2&ign-mpt=uo%3D4",
+   "appleId": "955742575",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "96f1a476dc",
+   "name": "به راه بادیه",
+   "description": "علی سخاوتی درباره زندگی و پدیده های دور و برش حرف می زند.",
+   "feed": "https://anchor.fm/s/4bb36b4/podcast/rss",
+   "link": "http://alisekhavati.com/%D8%A8%D9%87-%D8%B1%D8%A7%D9%87-%D8%A8%D8%A7%D8%AF%DB%8C%D9%87/%D9%BE%D8%A7%D8%AF%DA%A9%D8%B3%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-%D8%A8%D9%87-%D8%B1%D8%A7%D9%87-%D8%A8%D8%A7%D8%AF%DB%8C%D9%87/",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "ba72a3906e",
+   "name": "میرکت",
+   "description": "گپ و گفتگوی اسماعیل میرفخرایی و سیاوش صفاریان‌پور",
+   "feed": "https://shenoto.com/service/api/feed/Meerkat_podcast",
+   "link": "https://t.me/Meerkat_Podcast",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "bd420b09eb",
+   "name": "هلی تاک",
+   "description": "پادکست گفتگو محور در مورد توسعه فردی",
+   "feed": "https://hellitalk.podbean.com/feed.xml",
+   "link": "https://castbox.fm/channel/Hellitalk-id1475736?country=us",
+   "appleId": "",
+   "category": "گفتگو محور"
+  },
+  {
+   "slug": "86ac5f9459",
+   "name": "آویشن",
+   "description": "آموزش سلامت و لذت جنسی برای همه",
+   "feed": "http://feeds.soundcloud.com/users/soundcloud:users:313971537/sounds.rss",
+   "link": "https://avishanx.com/",
+   "appleId": "",
+   "category": "مسائل جنسی"
+  },
+  {
+   "slug": "c3035e979d",
+   "name": "سکسولوژی",
+   "description": "دکتر معالی تجربیات و دانسته‌های خود را در اختیار عموم قرار می‌دهد",
+   "feed": "http://sexologypodcast.libsyn.com/rss",
+   "link": "http://sexologypodcast.libsyn.com/",
+   "appleId": "",
+   "category": "مسائل جنسی"
+  },
+  {
+   "slug": "1536e58b01",
+   "name": "ماچولند",
+   "description": "سرزمین نابرابری جنسیتی",
+   "feed": "http://feeds.soundcloud.com/users/soundcloud:users:337744041/sounds.rss",
+   "link": "https://soundcloud.com/macholand",
+   "appleId": "",
+   "category": "مسائل جنسی"
+  },
+  {
+   "slug": "70ff9f13fc",
+   "name": "Koron",
+   "description": "پادکست کُرُن پادکستی درباره موسیقی ایران کاری از بردیا دوستی از یک داهات در آمریکا",
+   "feed": "https://koron.podbean.com/feed.xml",
+   "link": "https://itunes.apple.com/us/podcast/koron/id1352819961?mt=2",
+   "appleId": "1352819961",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "8984cb7b5a",
+   "name": "آلبوم",
+   "description": "داستان و حکایت ساخت مهمترین آلبومهای تاریخ موسیقی",
+   "feed": "https://albumpodcast.podbean.com/feed.xml",
+   "link": "http://www.albumpod.com/",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "9afebf1ae0",
+   "name": "آمپاژ",
+   "description": "پادکستی که سعی میکنه صداهایی که شنیده نمیشن رو بیان کنه و درمورد موسیقی اطلاعات بده و هنرمند هایی که نمی تونن از رسانه های دیگه کارشون رو پخش کنن رو معرفی کنه",
+   "feed": "https://anchor.fm/s/71eeb30/podcast/rss",
+   "link": "https://t.me/Ampaj",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "be65e503eb",
+   "name": "بقچه",
+   "description": "رادیویی است فرهنگی با محوریت ادبیات و موسیقی",
+   "feed": "https://anchor.fm/s/682d3d0/podcast/rss",
+   "link": "https://t.me/bogh_cheh",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "5bcc20a34f",
+   "name": "رادیو درخت",
+   "description": "رادیو درخت، رادیو/پادکستی‌ ـه برای همه کسایی که از گوش کردن به پاپ ناله خسته شدن. موزیک براشون اهمیت داره و به داستان پشت موزیک‌ها اهمیت میدن. توی رادیو درخت موزیک رو غیر کلیشه‌ای گوش می‌کنیم",
+   "feed": "https://www.derakhtradio.me/feed/podcast.xml",
+   "link": "https://derakhtradio.me",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "0c07f6da6c",
+   "name": "رادیو سکوت",
+   "description": "پرتال موسیقی ایران",
+   "feed": "http://radiosilence.ir/feed/podcast",
+   "link": "http://radiosilence.ir/",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "eeffa36299",
+   "name": "شناخت موسیقی دستگاهی ایران",
+   "description": "برنامه‌های محمدرضا لطفی در رادیو فرهنگ",
+   "feed": "https://anchor.fm/s/3e2f308/podcast/rss",
+   "link": "https://www.blubrry.com/mrlotfi/",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "61032b3fde",
+   "name": "صداهای عامه‌پسند",
+   "description": "هر شماره‌ی این پادکست، یک آهنگ يا خواننده عامه‌پسند رو از جنبه‌های گوناگون بررسی می‌کنه",
+   "feed": "https://pulpvoices.podbean.com/feed.xml",
+   "link": "https://t.me/pulpvoices",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "ff81d537c1",
+   "name": "مترونوم",
+   "description": "مترونوم پادکستی است در مورد موسیقی ایرانی و داستان ساخته شدن ترانه های مشهور",
+   "feed": "https://metronom.podbean.com/feed.xml",
+   "link": "https://metronom.podbean.com/",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "c9f9a61152",
+   "name": "مستند صوتی بازیِ گوش",
+   "description": "یک سریال صوتی‌ست درباره‌ی تمام آلبوم‌هایی که نشر موسیقی هرمس در پانزده‌سال اولیه‌ی تولیدش منتشر کرده",
+   "feed": "http://feeds.feedburner.com/soundcloud/tehranpodcast",
+   "link": "https://beeptunes.com/album/476600250/%D8%A8%D8%A7%D8%B2%DB%8C-%DA%AF%D9%88%D8%B4",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "918625bd51",
+   "name": "موسیقی‌گردی",
+   "description": "پادکستی که در اون بدون حد و مرز تاریخی و جغرافیایی از قدیم و جدید و از همه‌جای دنیا به دنبال موزیک خوب می‌گردیم و با سبک‌ها و حتی سازهای مختلف آشنا می‌شیم",
+   "feed": "https://anchor.fm/s/929b590/podcast/rss",
+   "link": "https://t.me/musiqigardy",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "37bbff5167",
+   "name": "نواگرد",
+   "description": "ماجراجویی تو دنیای موسیقی",
+   "feed": "https://anchor.fm/s/7f52928c/podcast/rss",
+   "link": "https://pod.link/1608809382",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "2160aaa353",
+   "name": "هجاوا",
+   "description": "محل تلاقی ادبیات و موسیقی",
+   "feed": "https://shenoto.net/feed/Hejavapodcast",
+   "link": "https://redl.ink/Hejava/links",
+   "appleId": "",
+   "category": "موسیقی"
+  },
+  {
+   "slug": "9ae11d4cf8",
+   "name": "رادیو آفساید",
+   "description": "پادکست هفتگی فوتبال اروپا",
+   "feed": "http://feeds.feedburner.com/Radiooffside",
+   "link": "https://t.me/RadioOffside",
+   "appleId": "",
+   "category": "ورزشی"
+  },
+  {
+   "slug": "3c6350299a",
+   "name": "فوتبال لب",
+   "description": "پادکست فارسی هفتگی تحلیل فوتبال باشگاهی اروپا - تحلیل هایی که هیچ جای دیگه نمی شنوید",
+   "feed": "https://footballlabpod.podbean.com/feed.xml",
+   "link": "https://footballlabpod.podbean.com/",
+   "appleId": "",
+   "category": "ورزشی"
+  },
+  {
+   "slug": "9d579f0e15",
+   "name": "کرنر",
+   "description": "پادکست فوتبال ایران",
+   "feed": "https://shenoto.com/service/api/feed/Corner",
+   "link": "https://podcasts.apple.com/us/podcast/%DA%A9%D8%B1%D9%86%D8%B1/id1378002481",
+   "appleId": "1378002481",
+   "category": "ورزشی"
+  },
+  {
+   "slug": "0e9802d3cf",
+   "name": "کاتبک",
+   "description": "پادکست تخصصی فوتبال اروپا",
+   "feed": "https://feed.podbean.com/cutbackpod/feed.xml",
+   "link": "https://t.me/cutback_ir",
+   "appleId": "",
+   "category": "ورزشی"
+  },
+  {
+   "slug": "0f57646dff",
+   "name": "پازلتو",
+   "description": "پازلتو یعنی یه خانواده از آدمهای هدفمند که دوست دارن سبک زندگی بهتری رو تجربه کنن و تو این مسیر به بقیه هم کمک کنن. گوش دادن به هر قسمت پازلتو کمکت میکنه که تیکه هایی از پازل فردی خودت رو پیدا کنی، روش کار کنی و بهترش کنی تا در نهایت زندگی رضایت بخش تری رو تجربه کنی",
+   "feed": "",
+   "link": "https://podcasts.apple.com/de/podcast/puzzelto/id1601394357",
+   "appleId": "1601394357",
+   "category": "روانشناسی"
+  },
+  {
+   "slug": "5d73f17337",
+   "name": "رادیو راه",
+   "description": "رادیوراه کنج آرامی از دنیاست برای خواندن، فکر کردن و جستجوی راهی برای بهتر زیستن.",
+   "feed": "https://radioraah.podbean.com/rss",
+   "link": "https://castbox.fm/channel/id4894772?utm_campaign=a_share_ch&utm_medium=dlink&utm_source=a_share&country=us",
+   "appleId": "",
+   "category": "روانشناسی"
+  },
+  {
+   "slug": "48b98151da",
+   "name": "رواق",
+   "description": "نگرشی روانشناختی به اگزیستانسیالیسم (فصل اول به مطالعه و بحث پیرامون مباحث کتاب **روان‌درمانی اگزیستانسیال** از اروین د.یالوم می‌پردازد.)",
+   "feed": "https://anchor.fm/s/a84cd6c/podcast/rss",
+   "link": "https://castbox.fm/channel/%D8%B1%D9%88%D8%A7%D9%82-%2F-Ravaq-id2088564?utm_source=website&utm_medium=dlink&utm_campaign=web_share&utm_content=%D8%B1%D9%88%D8%A7%D9%82%20%2F%20Ravaq-CastBox_FM",
+   "appleId": "",
+   "category": "روانشناسی"
+  },
+  {
+   "slug": "e172f119e1",
+   "name": "چشم‌انداز بامدادی",
+   "description": "برنامه چشم انداز بامدادی رادیو بی‌بی‌سی، شامل خبر، گزارش و تحلیل از وقایع ایران و جهان",
+   "feed": "",
+   "link": "https://podcasts.apple.com/gb/podcast/bbc-persian-radio/id262741509?mt=2",
+   "appleId": "262741509",
+   "category": "خبری و اجتماعی"
+  }
+ ]
+}
