@@ -11,12 +11,14 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -113,7 +115,7 @@ public class WhisperNative {
         return new File(modelDir(context), MODEL_MULTI);
     }
 
-    public static void start(final Context context, final String audioUrl, final String lang, final String epId, final long startOffsetSec, final Listener listener) {
+    public static void start(final Context context, final String audioUrl, final String lang, final String epId, final long startOffsetSec, final double resumeHintSec, final Listener listener) {
         if (!LIB_OK) { listener.onDone(errJson("whisper-lib-unavailable")); return; }
         if (busy) { listener.onDone(errJson("busy")); return; }
         busy = true;
@@ -122,7 +124,7 @@ public class WhisperNative {
         new Thread(new Runnable() {
             @Override public void run() {
                 try {
-                    String json = runTranscription(context, audioUrl, lang, epId, startOffsetSec, listener);
+                    String json = runTranscription(context, audioUrl, lang, epId, startOffsetSec, resumeHintSec, listener);
                     listener.onDone(json);
                 } catch (Exception e) {
                     Log.e(TAG, "transcription failed", e);
@@ -231,7 +233,7 @@ public class WhisperNative {
         }, "shenava-whisper-progress").start();
     }
 
-    private static String runTranscription(Context context, String audioUrl, String lang, String epId, long startOffsetSec, Listener listener) throws Exception {
+    private static String runTranscription(Context context, String audioUrl, String lang, String epId, long startOffsetSec, double resumeHintSec, Listener listener) throws Exception {
         long handle = ensureContext(context, listener);
         listener.onProgress("transcribe", 0);
 
@@ -265,8 +267,96 @@ public class WhisperNative {
             } catch (Exception ignored) {}
         }
         watchDurSec = durationSec;
+        ResumeState rs = loadResume(context, epId, audioUrl, startOffsetSec, resumeHintSec);
+        if (rs != null) {
+            int initPct = 0;
+            if (durationSec > 0) {
+                double covered = rs.pass == 1
+                        ? Math.max(0, durationSec - rs.offsetSec) + rs.frontierSec
+                        : Math.max(0, rs.frontierSec - rs.offsetSec);
+                initPct = (int) Math.min(97, covered * 100.0 / durationSec);
+            }
+            watchLastPct = initPct;
+            if (initPct > 0) listener.onProgress("transcribe", initPct);
+        }
         startProgressWatcher(listener);
-        return transcribeStream(handle, extractor, format, srcRate, channels, durationSec, epId, startOffsetSec, listener, context);
+        return transcribeStream(handle, extractor, format, srcRate, channels, durationSec, epId, startOffsetSec, listener, context, rs);
+    }
+
+    // ---- resume state: survives process death so a restarted job continues
+    // ---- from the frontier instead of re-transcribing from the beginning.
+    private static class ResumeState {
+        String epId = "";
+        String urlHash = "";
+        long offsetSec = 0;
+        int pass = 0;           // 0 = first pass, 1 = second pass
+        double frontierSec = 0; // timeline seconds covered in the current pass
+        int eng = 0;            // 0 undecided, 1 whisper, 2 sherpa
+    }
+
+    private static File progressFile(Context c) {
+        return new File(c.getFilesDir(), "trprog.dat");
+    }
+
+    private static String urlHash(String u) {
+        return Integer.toHexString(u == null ? 0 : u.hashCode()) + ":" + (u == null ? 0 : u.length());
+    }
+
+    private static ResumeState loadResume(Context c, String epId, String url, long reqOffset, double hintSec) {
+        File f = progressFile(c);
+        if (hintSec <= 0) { // JS holds no partial cues; covered ranges would be lost -> fresh start
+            try { f.delete(); } catch (Exception ignored) {}
+            return null;
+        }
+        ResumeState rs = null;
+        try {
+            if (f.exists() && f.length() > 0 && f.length() < 65536) {
+                FileInputStream in = new FileInputStream(f);
+                byte[] data = new byte[(int) f.length()];
+                int off = 0, n;
+                while (off < data.length && (n = in.read(data, off, data.length - off)) > 0) off += n;
+                in.close();
+                rs = new ResumeState();
+                for (String line : new String(data, 0, off, StandardCharsets.UTF_8).split("\n")) {
+                    int eq = line.indexOf('=');
+                    if (eq <= 0) continue;
+                    String k = line.substring(0, eq), v = line.substring(eq + 1).trim();
+                    try {
+                        if (k.equals("ep")) rs.epId = v;
+                        else if (k.equals("uh")) rs.urlHash = v;
+                        else if (k.equals("off")) rs.offsetSec = Long.parseLong(v);
+                        else if (k.equals("pass")) rs.pass = Integer.parseInt(v);
+                        else if (k.equals("front")) rs.frontierSec = Double.parseDouble(v);
+                        else if (k.equals("eng")) rs.eng = Integer.parseInt(v);
+                    } catch (Exception ignored) {}
+                }
+                if (!epId.equals(rs.epId) || !urlHash(url).equals(rs.urlHash)) rs = null;
+            }
+        } catch (Exception ignored) { rs = null; }
+        if (rs == null) {
+            rs = new ResumeState();
+            rs.epId = epId;
+            rs.urlHash = urlHash(url);
+            rs.offsetSec = reqOffset;
+            rs.pass = 0;
+            rs.frontierSec = hintSec;
+            rs.eng = 0;
+        }
+        return rs;
+    }
+
+    private static void saveResume(Context c, ResumeState rs) {
+        try {
+            String s = "ep=" + rs.epId + "\nuh=" + rs.urlHash + "\noff=" + rs.offsetSec
+                    + "\npass=" + rs.pass + "\nfront=" + rs.frontierSec + "\neng=" + rs.eng + "\n";
+            FileOutputStream o = new FileOutputStream(progressFile(c));
+            o.write(s.getBytes(StandardCharsets.UTF_8));
+            o.close();
+        } catch (Exception ignored) {}
+    }
+
+    private static void clearResume(Context c) {
+        try { progressFile(c).delete(); } catch (Exception ignored) {}
     }
 
     // ---- streaming decode + windowed transcription ----
@@ -282,6 +372,12 @@ public class WhisperNative {
         final Context appCtx;
         boolean engineDecided = false;
         boolean useSherpa = false;
+        boolean sherpaEnsured = false;
+        boolean sherpaProven = false;
+        boolean langNonEn = false;
+        double lastWindowEndSec = 0;
+        ResumeState resumeState = null;
+        int currentPass = 0;
 
         WindowSink(String epId, Listener listener, Context appCtx) {
             this.epId = epId; this.listener = listener; this.appCtx = appCtx;
@@ -298,16 +394,20 @@ public class WhisperNative {
                         try {
                             SherpaMoon.ensure(appCtx, listener);
                             useSherpa = true;
+                            sherpaEnsured = true;
                         } catch (Exception e) {
                             useSherpa = false;
                         }
+                    } else if (lang != null && !lang.isEmpty()) {
+                        langNonEn = true;
                     }
                 } catch (Exception ignored) {}
             }
             if (useSherpa) {
                 try {
+                    if (!sherpaEnsured) { SherpaMoon.ensure(appCtx, listener); sherpaEnsured = true; }
                     String tsv = SherpaMoon.transcribeWindow(chunk);
-                    if (tsv != null) return tsv;
+                    if (tsv != null) { sherpaProven = true; return tsv; }
                 } catch (Throwable t) {
                     useSherpa = false;
                 }
@@ -334,6 +434,7 @@ public class WhisperNative {
                 res.put("cues", arr);
                 listener.onCues(res.toString());
             } catch (Exception ignored) {}
+            saveProgress(lastWindowEndSec);
         }
 
         void emit(long handle) {
@@ -358,6 +459,7 @@ public class WhisperNative {
                 if (text.startsWith("[") && text.endsWith("]") && text.length() < 40) continue; // [Music] noise
                 cues.add(new String[]{String.valueOf(baseMs + s), String.valueOf(baseMs + e), text});
             }
+            lastWindowEndSec = startSec + len / (double) SR;
             fireCues(fromIdx);
             first = false;
             // slide window: keep last OVERLAP_SEC as head of next window
@@ -388,10 +490,21 @@ public class WhisperNative {
                         if (text.startsWith("[") && text.endsWith("]") && text.length() < 40) continue;
                         cues.add(new String[]{String.valueOf(baseMs + s), String.valueOf(baseMs + e), text});
                     }
+                    lastWindowEndSec = startSec + len / (double) SR;
                     fireCues(fromIdx);
                 }
             }
         }
+
+        void saveProgress(double frontierSec) {
+            if (resumeState == null || appCtx == null) return;
+            resumeState.pass = currentPass;
+            resumeState.frontierSec = frontierSec;
+            if (engineDecided && useSherpa && sherpaProven) resumeState.eng = 2;
+            else if (engineDecided && langNonEn) resumeState.eng = 1;
+            saveResume(appCtx, resumeState);
+        }
+
         boolean push(float v) { // returns true when a full window was emitted
             if (len >= buf.length) { return false; }
             buf[len++] = v;
@@ -401,7 +514,7 @@ public class WhisperNative {
 
     private static String transcribeStream(long handle, MediaExtractor extractor, MediaFormat format,
                                            int srcRate, int channels, double durationSec, String epId,
-                                           long startOffsetSec, Listener listener, Context appCtx) throws Exception {
+                                           long startOffsetSec, Listener listener, Context appCtx, ResumeState rs) throws Exception {
         MediaCodec codec = null;
         try {
             String mime = format.getString(MediaFormat.KEY_MIME);
@@ -409,11 +522,30 @@ public class WhisperNative {
             codec.configure(format, null, null, 0);
             codec.start();
 
-            if (startOffsetSec > 5) {
-                try { extractor.seekTo(startOffsetSec * 1000000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC); } catch (Exception ignored) {}
-            }
-
             WindowSink sink = new WindowSink(epId, listener, appCtx);
+            sink.resumeState = rs;
+            long origOffset = rs != null ? rs.offsetSec : startOffsetSec;
+            if (rs != null) {
+                if (rs.eng == 2) { sink.engineDecided = true; sink.useSherpa = true; }
+                else if (rs.eng == 1) { sink.engineDecided = true; sink.useSherpa = false; }
+            }
+            long[] passes;
+            long firstPassLimit;
+            if (rs != null && rs.pass == 1) {
+                long from = Math.max(0L, (long) Math.floor(rs.frontierSec) - OVERLAP_SEC);
+                passes = new long[]{from};
+                firstPassLimit = -1L;
+            } else if (rs != null) {
+                long from = Math.max(origOffset, (long) Math.floor(rs.frontierSec) - OVERLAP_SEC);
+                passes = origOffset > 5 ? new long[]{from, 0L} : new long[]{from};
+                firstPassLimit = -1L;
+            } else {
+                passes = startOffsetSec > 5 ? new long[]{startOffsetSec, 0L} : new long[]{0L};
+                firstPassLimit = passes.length > 1 ? startOffsetSec : -1L;
+            }
+            if (passes[0] > 5) {
+                try { extractor.seekTo(passes[0] * 1000000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC); } catch (Exception ignored) {}
+            }
             double step = (double) srcRate / SR;
             double nextPos = 0.0;      // in input-sample units
             long inIdx = 0;            // index of current input mono sample
@@ -426,13 +558,14 @@ public class WhisperNative {
 
             // Pass 1: from the current playback position to the end (subtitles appear
             // around the playhead first). Pass 2 (only when we started mid-file):
-            // the beginning up to that position.
-            long[] passes = startOffsetSec > 5 ? new long[]{startOffsetSec, 0L} : new long[]{0L};
+            // the beginning up to that position. (passes/firstPassLimit planned above,
+            // honoring any resume state.)
             for (int pi = 0; pi < passes.length; pi++) {
                 long passStart = passes[pi];
-                long passLimit = (pi == passes.length - 1) ? -1L : startOffsetSec;
+                long passLimit = (pi == 0) ? firstPassLimit : -1L;
+                sink.currentPass = (rs != null && rs.pass == 1) ? 1 : pi;
                 if (pi > 0) {
-                    try { extractor.seekTo(0L, MediaExtractor.SEEK_TO_CLOSEST_SYNC); } catch (Exception ignored) {}
+                    try { extractor.seekTo(passStart * 1000000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC); } catch (Exception ignored) {}
                     try { codec.flush(); } catch (Exception ignored) {}
                 }
                 inIdx = 0; nextPos = 0; havePrev = false; prev = 0;
@@ -503,6 +636,7 @@ public class WhisperNative {
                 sink.finish(handle);
                 if (cancelled) throw new Exception("cancelled");
             }
+            if (appCtx != null) clearResume(appCtx); // finished: nothing left to resume
             extractor.release();
             try { codec.stop(); } catch (Exception ignored) {}
             try { codec.release(); } catch (Exception ignored) {}
@@ -647,55 +781,122 @@ public class WhisperNative {
         static String transcribeWindow(float[] samples) {
             OfflineRecognizer rec = recognizer;
             if (rec == null) return null;
-            OfflineStream stream = rec.createStream();
-            try {
-                stream.acceptWaveform(samples, SR);
-                rec.decode(stream);
-                OfflineRecognizerResult r = rec.getResult(stream);
-                String text = r.getText() == null ? "" : r.getText().trim();
-                if (text.isEmpty()) return "";
-                double winDur = samples.length / (double) SR;
-                String[] toks = r.getTokens();
-                float[] ts = r.getTimestamps();
-                StringBuilder sb = new StringBuilder();
-                boolean tokenTimed = toks != null && ts != null && toks.length == ts.length && toks.length > 0 && hasWordMarkers(toks);
-                if (tokenTimed) {
-                    StringBuilder cur = new StringBuilder();
-                    float cueStart = ts[0], prevT = ts[0];
-                    for (int i = 0; i < toks.length; i++) {
-                        float t = ts[i];
-                        if (i > 0 && (t - prevT > 0.8f || cur.length() > 90)) {
-                            appendCue(sb, cueStart, prevT, cur);
-                            cur.setLength(0); cueStart = t;
-                        }
-                        cur.append(toks[i].replace("\u2581", " "));
-                        prevT = t;
+            // Moonshine cannot decode long inputs: a 240s buffer makes ONNX try to
+            // allocate gigabytes and sherpa returns an empty result. Decode in 25s
+            // sub-chunks instead (validated: correct text, ~30x realtime).
+            // Note: sherpa Moonshine results carry NO token timestamps (always empty),
+            // so cue timing is derived from an energy VAD over the window.
+            final int SUB = SR * 25;
+            StringBuilder sb = new StringBuilder();
+            java.util.List<String> sents = new java.util.ArrayList<>();
+            java.util.List<double[]> segs = new java.util.ArrayList<>();
+            double vadSpeechSec = 0;
+            int okChunks = 0, failChunks = 0;
+            for (int off = 0; off < samples.length; off += SUB) {
+                int len = Math.min(SUB, samples.length - off);
+                if (len < SR / 2) break;
+                double subStartSec = off / (double) SR;
+                float[] sub = (off == 0 && len == samples.length) ? samples
+                        : java.util.Arrays.copyOfRange(samples, off, off + len);
+                java.util.List<double[]> subSegs = speechSegments(sub, subStartSec);
+                for (double[] sg : subSegs) vadSpeechSec += sg[1] - sg[0];
+                String text = null;
+                OfflineStream stream = rec.createStream();
+                try {
+                    stream.acceptWaveform(sub, SR);
+                    rec.decode(stream);
+                    OfflineRecognizerResult r = rec.getResult(stream);
+                    text = r.getText() == null ? "" : r.getText().trim();
+                    okChunks++;
+                } catch (Throwable t) {
+                    failChunks++;
+                } finally {
+                    try { stream.release(); } catch (Throwable ignored) {}
+                }
+                if (text == null || text.isEmpty()) continue;
+                if (subSegs.isEmpty()) subSegs.add(new double[]{subStartSec, subStartSec + len / (double) SR});
+                segs.addAll(subSegs);
+                for (String sent0 : text.split("(?<=[.!?])\\s+")) {
+                    String sent = sent0.trim();
+                    if (!sent.isEmpty()) sents.add(sent);
+                }
+            }
+            if (sents.isEmpty()) {
+                if (failChunks > 0 && okChunks == 0) return null; // sherpa broken -> Whisper fallback
+                if (vadSpeechSec > 2.0) return null;               // speech present but Moonshine heard nothing -> fallback
+                return "";                                          // silence window
+            }
+            long totalChars = 0;
+            for (String sent : sents) totalChars += sent.length();
+            if (totalChars <= 0) totalChars = 1;
+            double totalSpeech = 0;
+            for (double[] sg : segs) totalSpeech += sg[1] - sg[0];
+            if (totalSpeech <= 0 || segs.isEmpty()) {
+                segs.add(new double[]{0, samples.length / (double) SR});
+                totalSpeech = samples.length / (double) SR;
+            }
+            int si = 0;
+            double cursor = segs.get(0)[0];
+            for (String sent : sents) {
+                double dur = totalSpeech * sent.length() / (double) totalChars;
+                double cueStart = cursor;
+                double remaining = dur;
+                while (remaining > 1e-9 && si < segs.size()) {
+                    double avail = segs.get(si)[1] - cursor;
+                    if (avail <= 1e-9) {
+                        si++;
+                        if (si < segs.size()) cursor = segs.get(si)[0];
+                        continue;
                     }
-                    appendCue(sb, cueStart, prevT, cur);
-                } else {
-                    String[] sentences = text.split("(?<=[.!?])\\s+");
-                    long totalChars = 0;
-                    for (String s : sentences) totalChars += s.length();
-                    if (totalChars <= 0) totalChars = 1;
-                    double cursor = 0;
-                    for (String s : sentences) {
-                        String sent = s.trim();
-                        if (sent.isEmpty()) continue;
-                        double dur = winDur * s.length() / totalChars;
-                        appendCue(sb, (float) cursor, (float) (cursor + dur), new StringBuilder(sent));
-                        cursor += dur;
+                    double take = Math.min(avail, remaining);
+                    cursor += take;
+                    remaining -= take;
+                    if (remaining > 1e-9 && si < segs.size()) {
+                        si++;
+                        if (si < segs.size()) cursor = segs.get(si)[0];
                     }
                 }
-                return sb.toString();
-            } finally {
-                stream.release();
+                appendCue(sb, (float) cueStart, (float) (cueStart + dur), new StringBuilder(sent));
             }
+            return sb.toString();
         }
 
-        private static boolean hasWordMarkers(String[] toks) {
-            int hits = 0;
-            for (String t : toks) if (t.contains("\u2581") || t.startsWith(" ")) hits++;
-            return toks.length > 0 && hits * 2 >= toks.length;
+        // Energy VAD: speech spans [startSec,endSec] relative to the chunk (baseSec added).
+        private static java.util.List<double[]> speechSegments(float[] samples, double baseSec) {
+            java.util.List<double[]> segs = new java.util.ArrayList<>();
+            final int hop = SR / 100;   // 10ms
+            final int win = SR / 50;    // 20ms
+            if (samples.length < win * 2) return segs;
+            int nFrames = (samples.length - win) / hop + 1;
+            float[] rms = new float[nFrames];
+            float peak = 0f;
+            for (int i = 0; i < nFrames; i++) {
+                int off = i * hop;
+                double sq = 0;
+                int cnt = 0;
+                for (int j = 0; j < win; j += 4) { float v = samples[off + j]; sq += (double) v * v; cnt++; }
+                float r = (float) Math.sqrt(sq / Math.max(1, cnt));
+                rms[i] = r;
+                if (r > peak) peak = r;
+            }
+            if (peak <= 0) return segs;
+            float thr = Math.max(0.008f, peak * 0.10f);
+            int i = 0;
+            while (i < nFrames) {
+                if (rms[i] < thr) { i++; continue; }
+                int start = i, last = i, gap = 0;
+                int j = i + 1;
+                while (j < nFrames) {
+                    if (rms[j] >= thr) { last = j; gap = 0; }
+                    else { gap++; if (gap > 35) break; } // >0.35s silence ends the segment
+                    j++;
+                }
+                double s0 = baseSec + start * hop / (double) SR;
+                double s1 = baseSec + (last * hop + win) / (double) SR;
+                if (s1 - s0 >= 0.25) segs.add(new double[]{s0, s1});
+                i = Math.max(j, last + 1);
+            }
+            return segs;
         }
 
         private static void appendCue(StringBuilder sb, float startSec, float endSec, StringBuilder cur) {

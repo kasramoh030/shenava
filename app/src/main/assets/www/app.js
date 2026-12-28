@@ -2478,20 +2478,24 @@
     if (!ep || !ep.url || autoTrSkip.has(ep.id) || trJobs.has(ep.id)) return;
     const native = window.ShenavaNative;
     if (!native || typeof native.whisperTranscribeAsync !== 'function') return;
-    if (trState.epId === ep.id && trState.cues && trState.cues.length) return;
     const cached = trCacheGet(ep.id);
     if (cached && cached.cues && cached.cues.length) {
-      trState.epId = ep.id; trState.cues = cached.cues; trState.activeIdx = -1;
+      if (trState.epId !== ep.id || !trState.cues) {
+        trState.epId = ep.id; trState.cues = cached.cues; trState.activeIdx = -1;
+      }
       syncCaption();
+      if (cached.done) return;
+      genTranscript({ auto: true }); // partial transcript: resume where it left off
       return;
     }
     genTranscript({ auto: true });
   }
 
   function trCacheGet(epId) { const c = loadJSON('nava:trcache', {}); return c[epId] || null; }
-  function trCachePut(epId, cues, langCode) {
+  function trCachePut(epId, cues, langCode, done) {
     const c = loadJSON('nava:trcache', {});
-    c[epId] = { cues, lang: langCode || '', ts: Date.now() };
+    const prev = c[epId];
+    c[epId] = { cues, lang: langCode || (prev && prev.lang) || '', ts: Date.now(), done: done === undefined ? (prev ? !!prev.done : false) : !!done };
     const keys = Object.keys(c);
     if (keys.length > 12) {
       keys.sort((a, b) => (c[a].ts || 0) - (c[b].ts || 0)).slice(0, keys.length - 12).forEach((k) => delete c[k]);
@@ -2499,7 +2503,7 @@
     saveJSON('nava:trcache', c);
   }
   function saveTranscript(epId, obj) {
-    if (epId && obj && obj.cues) trCachePut(epId, obj.cues, obj.lang || '');
+    if (epId && obj && obj.cues) trCachePut(epId, obj.cues, obj.lang || '', obj.done);
   }
 
   function syncTrBtn() {
@@ -2543,14 +2547,18 @@
     if (trState.epId === ep.id && trState.cues) { renderCues(); return; }
     trState.epId = ep.id;
     const cached = trCacheGet(ep.id);
-    if (cached && cached.cues && cached.cues.length) { trState.cues = cached.cues; renderCues(); return; }
+    if (cached && cached.cues && cached.cues.length) {
+      trState.cues = cached.cues; renderCues();
+      if (!cached.done && !autoTrSkip.has(ep.id) && !trJobs.has(ep.id)) genTranscript({ auto: true });
+      return;
+    }
     if (ep.transcript && ep.transcript.url) {
       body.innerHTML = `<div class="tr-empty"><div class="tr-spinner"></div><p>${esc(t(lang, 'transcript.loading'))}</p></div>`;
       try {
         const d = await api('/api/transcript?url=' + encodeURIComponent(ep.transcript.url));
         if (state.current && state.current.id === ep.id && d.cues && d.cues.length) {
           trState.cues = d.cues;
-          trCachePut(ep.id, d.cues, '');
+          trCachePut(ep.id, d.cues, '', true);
           renderCues();
           return;
         }
@@ -2596,7 +2604,7 @@
         if (d.status === 'done') {
           trJobs.delete(job.epId);
           if (d.result && d.result.cues && d.result.cues.length) {
-            trCachePut(job.epId, d.result.cues, d.result.lang || '');
+            trCachePut(job.epId, d.result.cues, d.result.lang || '', true);
             if (state.current && state.current.id === job.epId) { trState.cues = d.result.cues; trState.epId = job.epId; renderCues(); }
             toast(t(lang, 'toast.transcriptReady'));
           } else if (state.current && state.current.id === job.epId) renderTrGenerateOffer();
@@ -2651,7 +2659,7 @@
             const targetId = d.epId || ep.id;
             if (state.current && targetId !== state.current.id && trState.epId !== targetId) return;
             mergeCues(targetId, d.cues);
-            trCachePut(ep.id, trState.cues, '');
+            trCachePut(ep.id, trState.cues, '', false);
             if (trState.open && trState.epId === ep.id) renderCues();
             syncCaption();
           } catch (e) {}
@@ -2659,7 +2667,12 @@
         const raw = await new Promise((resolve) => {
           let done = false;
           window.__navaWhisper = (r) => { if (!done) { done = true; resolve(r); } };
-          try { native.whisperTranscribeAsync(ep.url, ep.id, getLangPair().target, Math.floor(audio.currentTime || 0)); } catch (e) { resolve(null); return; }
+          let resumeHint = 0;
+          const cached0 = trCacheGet(ep.id);
+          if (cached0 && cached0.cues && cached0.cues.length && !cached0.done) {
+            for (const c of cached0.cues) { if (c && (c.end || 0) > resumeHint) resumeHint = c.end || 0; }
+          }
+          try { native.whisperTranscribeAsync(ep.url, ep.id, getLangPair().target, Math.floor(audio.currentTime || 0), resumeHint); } catch (e) { resolve(null); return; }
           setTimeout(() => { if (!done) { done = true; resolve(null); } }, 30 * 60 * 1000);
         });
         clearInterval(ticker);
@@ -2667,7 +2680,7 @@
         if (res && !res.ok && res.error === 'cancelled') { trJobs.delete(ep.id); if (auto) autoTrSkip.add(ep.id); return; }
         if (res && res.ok && res.cues && res.cues.length) {
           mergeCues(ep.id, res.cues);
-          saveTranscript(ep.id, { cues: trState.cues, lang: res.lang || getLangPair().target, translated: res.translated });
+          saveTranscript(ep.id, { cues: trState.cues, lang: res.lang || getLangPair().target, translated: res.translated, done: true });
           trJobs.delete(ep.id);
           if (trState.open && trState.epId === ep.id) { renderTrProgress(null); renderCues(); }
           syncTranscript(true); syncCaption();
@@ -2687,7 +2700,7 @@
       const d = await res.json();
       if (d.status === 'done' && d.result && d.result.cues && d.result.cues.length) {
         trJobs.delete(ep.id);
-        trCachePut(ep.id, d.result.cues, d.result.lang || '');
+        trCachePut(ep.id, d.result.cues, d.result.lang || '', true);
         if (state.current && state.current.id === ep.id) { trState.cues = d.result.cues; trState.epId = ep.id; renderCues(); }
         toast(t(lang, 'toast.transcriptReady'));
         return;
@@ -2833,7 +2846,7 @@
     const cues = trBrowser.cues;
     trBrowser.cues = [];
     if (save && cues && cues.length && epId) {
-      trCachePut(epId, cues, getLangPair().target);
+      trCachePut(epId, cues, getLangPair().target, true);
       if (state.current && state.current.id === epId) { trState.cues = cues; trState.epId = epId; renderCues(); }
       toast(t(lang, 'transcript.browserDone'));
     } else {
@@ -2912,7 +2925,11 @@
 
   function mergeCues(epId, incoming) {
     if (!incoming || !incoming.length) return;
-    if (!trState.cues || trState.epId !== epId) { trState.cues = []; trState.epId = epId; trState.activeIdx = -1; trState.dict = null; }
+    if (!trState.cues || trState.epId !== epId) {
+      const cPrev = trCacheGet(epId);
+      trState.cues = (cPrev && cPrev.cues && cPrev.cues.length) ? cPrev.cues.slice() : [];
+      trState.epId = epId; trState.activeIdx = -1; trState.dict = null;
+    }
     const keyOf = (c) => Math.round((c.start || 0) * 2) / 2 + '|' + (c.text || '');
     const seen = new Set(trState.cues.map(keyOf));
     for (const c of incoming) { const k = keyOf(c); if (!seen.has(k)) { trState.cues.push(c); seen.add(k); } }

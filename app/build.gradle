@@ -11,8 +11,8 @@ android {
         applicationId 'com.shenava.app'
         minSdk 24
         targetSdk 35
-        versionCode 52
-        versionName '1.0.13'
+        versionCode 53
+        versionName '1.0.14'
         buildConfigField 'String', 'APP_URL', "\"${appUrl}\""
         ndk { abiFilters 'arm64-v8a' }
     }

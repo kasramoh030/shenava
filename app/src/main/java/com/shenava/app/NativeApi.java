@@ -123,6 +123,7 @@ final class NativeApi {
         if (path.equals("/api/castbox/search")) return castboxResult(uri);
         if (path.equals("/api/transcript")) return transcriptResult(uri);
         if (path.equals("/api/dict")) return dictResult(uri);
+        if (path.equals("/api/translate")) return translateResult(uri);
         if (path.equals("/api/tatoeba")) return tatoebaResult(uri);
         if (path.startsWith("/api/feedpodcast/")) return feedPodcastResult(path.substring("/api/feedpodcast/".length()));
         return null;
@@ -1993,6 +1994,33 @@ final class NativeApi {
 
     private static final class DictHolder {
         volatile String phonetic = "", audio = "", def1 = "", ex1 = "", def2 = "", ex2 = "", translation = "";
+    }
+
+    private static ApiResult translateResult(Uri uri) throws Exception {
+        String text = q(uri, "text");
+        String from = q(uri, "from");
+        String to = q(uri, "to");
+        if (from.isEmpty()) from = "en";
+        if (to.isEmpty()) to = "fa";
+        if (text.length() > 800) text = text.substring(0, 800);
+        String outText = "";
+        if (!text.trim().isEmpty()) {
+            try {
+                FetchRes fr = fetchText("https://api.mymemory.translated.net/get?q=" + enc(text) + "&langpair=" + enc(from + "|" + to), 10000, 1024 * 1024, null);
+                JSONObject rawObj = new JSONObject(fr.text);
+                JSONObject rd = obj(rawObj, "responseData");
+                String tr = rd == null ? "" : s(rd, "translatedText").trim();
+                if (!tr.isEmpty()
+                        && !Pattern.compile("MYMEMORY WARNING|INVALID|QUERY LENGTH|NO QUERY", Pattern.CASE_INSENSITIVE).matcher(tr).find()) {
+                    outText = tr;
+                }
+            } catch (Exception ignored) {}
+        }
+        JSONObject out = new JSONObject();
+        out.put("text", outText);
+        ApiResult r = new ApiResult();
+        r.body = out.toString().getBytes("UTF-8");
+        return r;
     }
 
     private static ApiResult dictResult(Uri uri) throws Exception {

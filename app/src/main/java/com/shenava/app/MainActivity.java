@@ -471,8 +471,12 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public void whisperTranscribeAsync(final String url, final String epId, final String lang, final double startSec) {
+            whisperTranscribeAsync(url, epId, lang, startSec, 0);
+        }
+
+        @JavascriptInterface public void whisperTranscribeAsync(final String url, final String epId, final String lang, final double startSec, final double resumeHintSec) {
             final android.webkit.WebView wv = web;
-            WhisperNative.start(getApplicationContext(), url, lang, epId, (long) startSec, new WhisperNative.Listener() {
+            WhisperNative.start(getApplicationContext(), url, lang, epId, (long) startSec, resumeHintSec, new WhisperNative.Listener() {
                 @Override public void onProgress(final String stage, final int pct) {
                     if (wv != null) wv.post(new Runnable() { @Override public void run() {
                         try { wv.evaluateJavascript("window.__navaWhisperProgress && window.__navaWhisperProgress('" + stage + "'," + pct + ")", null); } catch (Exception ignored) {}

@@ -1,7 +1,7 @@
 /* Nava service worker — network-first for app shell & API, cache as offline fallback */
-const CACHE = 'nava-v52';
+const CACHE = 'nava-v53';
 const MEDIA_CACHE = 'nava-media-v1'; // images: download once, serve from cache
-const SHELL = ['/', '/index.html', '/styles.css?v=52', '/app.js?v=52', '/i18n.js?v=52', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-512-maskable.png'];
+const SHELL = ['/', '/index.html', '/styles.css?v=53', '/app.js?v=53', '/i18n.js?v=53', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-512-maskable.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
