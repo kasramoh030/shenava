@@ -2072,6 +2072,8 @@
   function saveLangPair() { saveJSON('nava:langpair', state.langpair); }
 
   const seekSteps = Object.assign({ fwd: 30, back: 10 }, loadJSON('nava:seeksteps', null) || {});
+  seekSteps.fwd = Math.max(5, Math.min(300, Number(seekSteps.fwd) || 30));
+  seekSteps.back = Math.max(5, Math.min(300, Number(seekSteps.back) || 10));
   function seekStepFor(btn) { return Number((btn && btn.dataset.delta) || 0) < 0 ? seekSteps.back : seekSteps.fwd; }
   function saveSeekSteps() { saveJSON('nava:seeksteps', seekSteps); }
   function updateSeekBadges() {
@@ -2090,7 +2092,7 @@
     const b = document.getElementById('seekStepBubble');
     if (!b || !btn) return;
     const num = b.querySelector('.ssb-num');
-    if (num) num.textContent = fmtNum(val);
+    if (num) num.textContent = fmtNum(Math.max(5, Math.min(300, Math.round(Number(val) || 0) || 5)));
     const r = btn.getBoundingClientRect();
     b.style.left = Math.max(40, Math.min(window.innerWidth - 40, r.left + r.width / 2)) + 'px';
     b.style.top = (r.top - 12) + 'px';
@@ -2491,11 +2493,11 @@
     genTranscript({ auto: true });
   }
 
-  function trCacheGet(epId) { const c = loadJSON('nava:trcache', {}); return c[epId] || null; }
+  function trCacheGet(epId) { const c = loadJSON('nava:trcache', {}); const e = c[epId]; return (e && e.cv === 3) ? e : null; } // cv<3 = wrong-timing cues from old engine: regenerate
   function trCachePut(epId, cues, langCode, done) {
     const c = loadJSON('nava:trcache', {});
     const prev = c[epId];
-    c[epId] = { cues, lang: langCode || (prev && prev.lang) || '', ts: Date.now(), done: done === undefined ? (prev ? !!prev.done : false) : !!done };
+    c[epId] = { cues, cv: 3, lang: langCode || (prev && prev.lang) || '', ts: Date.now(), done: done === undefined ? (prev ? !!prev.done : false) : !!done };
     const keys = Object.keys(c);
     if (keys.length > 12) {
       keys.sort((a, b) => (c[a].ts || 0) - (c[b].ts || 0)).slice(0, keys.length - 12).forEach((k) => delete c[k]);
@@ -2932,7 +2934,13 @@
     }
     const keyOf = (c) => Math.round((c.start || 0) * 2) / 2 + '|' + (c.text || '');
     const seen = new Set(trState.cues.map(keyOf));
-    for (const c of incoming) { const k = keyOf(c); if (!seen.has(k)) { trState.cues.push(c); seen.add(k); } }
+    for (const c of incoming) {
+      const k = keyOf(c);
+      if (seen.has(k)) continue;
+      const dup = (c.text || '').length > 3 && trState.cues.some((x) => Math.abs((x.start || 0) - (c.start || 0)) < 1.6 && (x.text || '').slice(0, 18) === (c.text || '').slice(0, 18));
+      if (dup) continue;
+      trState.cues.push(c); seen.add(k);
+    }
     trState.cues.sort((x, y) => (x.start || 0) - (y.start || 0));
   }
 

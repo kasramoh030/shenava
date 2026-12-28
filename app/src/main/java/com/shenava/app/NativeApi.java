@@ -1996,6 +1996,23 @@ final class NativeApi {
         volatile String phonetic = "", audio = "", def1 = "", ex1 = "", def2 = "", ex2 = "", translation = "";
     }
 
+    private static String googleTranslate(String text, String from, String to) {
+        try {
+            String sl = from.equals("zh") ? "zh-CN" : from;
+            String tl = to.equals("zh") ? "zh-CN" : to;
+            FetchRes fr = fetchText("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + enc(sl) + "&tl=" + enc(tl) + "&dt=t&q=" + enc(text), 10000, 1024 * 1024, null);
+            JSONArray root = new JSONArray(fr.text);
+            JSONArray segs = root.optJSONArray(0);
+            if (segs == null) return "";
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < segs.length(); i++) {
+                JSONArray seg = segs.optJSONArray(i);
+                if (seg != null) sb.append(seg.optString(0, ""));
+            }
+            return sb.toString().trim();
+        } catch (Exception ignored) { return ""; }
+    }
+
     private static ApiResult translateResult(Uri uri) throws Exception {
         String text = q(uri, "text");
         String from = q(uri, "from");
@@ -2005,16 +2022,19 @@ final class NativeApi {
         if (text.length() > 800) text = text.substring(0, 800);
         String outText = "";
         if (!text.trim().isEmpty()) {
-            try {
-                FetchRes fr = fetchText("https://api.mymemory.translated.net/get?q=" + enc(text) + "&langpair=" + enc(from + "|" + to), 10000, 1024 * 1024, null);
-                JSONObject rawObj = new JSONObject(fr.text);
-                JSONObject rd = obj(rawObj, "responseData");
-                String tr = rd == null ? "" : s(rd, "translatedText").trim();
-                if (!tr.isEmpty()
-                        && !Pattern.compile("MYMEMORY WARNING|INVALID|QUERY LENGTH|NO QUERY", Pattern.CASE_INSENSITIVE).matcher(tr).find()) {
-                    outText = tr;
-                }
-            } catch (Exception ignored) {}
+            outText = googleTranslate(text, from, to); // Google first: more natural, no daily quota wall
+            if (outText.isEmpty()) {
+                try {
+                    FetchRes fr = fetchText("https://api.mymemory.translated.net/get?q=" + enc(text) + "&langpair=" + enc(from + "|" + to), 10000, 1024 * 1024, null);
+                    JSONObject rawObj = new JSONObject(fr.text);
+                    JSONObject rd = obj(rawObj, "responseData");
+                    String tr = rd == null ? "" : s(rd, "translatedText").trim();
+                    if (!tr.isEmpty()
+                            && !Pattern.compile("MYMEMORY WARNING|INVALID|QUERY LENGTH|NO QUERY", Pattern.CASE_INSENSITIVE).matcher(tr).find()) {
+                        outText = tr;
+                    }
+                } catch (Exception ignored) {}
+            }
         }
         JSONObject out = new JSONObject();
         out.put("text", outText);
@@ -2086,10 +2106,13 @@ final class NativeApi {
         Thread t3 = new Thread(new Runnable() {
             @Override public void run() {
                 try {
-                    FetchRes fr = fetchText("https://api.mymemory.translated.net/get?q=" + enc(w) + "&langpair=" + enc(from + "|" + to), 10000, 1024 * 1024, null);
-                    JSONObject rawObj = new JSONObject(fr.text);
-                    JSONObject rd = obj(rawObj, "responseData");
-                    String tr = rd == null ? "" : s(rd, "translatedText").trim();
+                    String tr = googleTranslate(w, from, to);
+                    if (tr.isEmpty()) {
+                        FetchRes fr = fetchText("https://api.mymemory.translated.net/get?q=" + enc(w) + "&langpair=" + enc(from + "|" + to), 10000, 1024 * 1024, null);
+                        JSONObject rawObj = new JSONObject(fr.text);
+                        JSONObject rd = obj(rawObj, "responseData");
+                        tr = rd == null ? "" : s(rd, "translatedText").trim();
+                    }
                     if (!tr.isEmpty()
                         && !Pattern.compile("MYMEMORY WARNING|INVALID|QUERY LENGTH|NO QUERY", Pattern.CASE_INSENSITIVE).matcher(tr).find()
                         && !tr.equalsIgnoreCase(w)) {
